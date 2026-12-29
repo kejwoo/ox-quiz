@@ -90,7 +90,7 @@ dialog h2{font-size:22px;margin:0 0 4px}dialog h3{font-size:15px;margin:16px 0 6
 </main></div>
 <p id="note" role="status" hidden></p>
 <script src="jspdf.umd.min.js" defer></script>
-<script src="units.js?v=4037c10a"></script><script src="bank.js?v=408f84d7"></script>
+<script src="units.js?v=c31b8f6f"></script><script src="bank.js?v=148e2755"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -112,7 +112,7 @@ function parse(s){
     buf+=c;i++}
   if(buf)out.push({k:'t',s:buf});return out}
 /* 글자를 곧은 글자와 기울인 변수로 나눈다. sin, cm 같은 말은 곧게 쓴다 */
-const runs=s=>{const o=[];let p=0;s=s.replace(/(?<![가-힣])-|-(?![가-힣])/g,'−');for(const m of s.matchAll(/[A-Za-z]+/g)){if(/[A-Z]/.test(m[0])||/^(sin|cos|tan|log|mm|cm|km|kg|mg)$/.test(m[0])||/^[mg]$/.test(m[0])&&/(^|[\da-z)]) $/.test(s.slice(0,m.index)))continue;if(m.index>p)o.push([s.slice(p,m.index),false]);o.push([m[0],true]);p=m.index+m[0].length}if(p<s.length)o.push([s.slice(p),false]);return o};
+const runs=s=>{const o=[];let p=0;s=s.replace(/(?<![가-힣])-|-(?![가-힣])/g,'−');for(const m of s.matchAll(/[A-Za-z]+/g)){if(/[A-Z]/.test(m[0])||/^(sin|cos|tan|log|mm|cm|km|kg|mg|kcal)$/.test(m[0])||/^[mg]$/.test(m[0])&&/(^|[\da-z)]) $/.test(s.slice(0,m.index)))continue;if(m.index>p)o.push([s.slice(p,m.index),false]);o.push([m[0],true]);p=m.index+m[0].length}if(p<s.length)o.push([s.slice(p),false]);return o};
 const OV={선분:'<path d="M0 1H10"/>',직선:'<path d="M0 1H10"/>',반직선:'<path d="M0 1H10"/>',호:'<path d="M0 3Q5 -1.6 10 3"/>'},HEAD='<path d="M-3 -2.5L0 0L-3 2.5"/>';
 const over=(o,h)=>{const a=(x,f)=>`<svg class="g" viewBox="0 0 1 1" style="left:${x};top:.1em;width:1px;height:1px">${f?'<g transform="scale(-1 1)">'+HEAD+'</g>':HEAD}</svg>`;
   return`<span class="ov"><svg class="g" viewBox="0 0 10 3" preserveAspectRatio="none">${OV[o]}</svg>${o==='직선'?a('0',1):''}${o==='직선'||o==='반직선'?a('100%'):''}${h}</span>`};
@@ -124,8 +124,8 @@ let MINE=[],BY={},byU={};
 const BASE=Object.fromEntries(BANK.map(q=>[q.id,q]));
 function index(){BY={};byU={};const over=new Map(MINE.map(q=>[q.id,q]));for(const q of[...BANK.map(q=>over.get(q.id)||q),...MINE.filter(q=>q.own)]){if(q.gone||!LEAF[q.u])continue;BY[q.id]=q;(byU[q.u]??=[]).push(q)}}
 index();
-const S={course:'m11',sel:[],open:[],num:20,trap:40,ord:'unit',title:'개념 확인 OX 퀴즈',tab:'q',ids:[],past:[],map:'m11',typed:'',draft:null,flt:'all',find:'',bfind:'',sub:'q'};
-const load=d=>{if(!d)return;if(!('open'in d))d={...d,sel:[],ids:[],past:[]}; /* 모든 단원이 미리 선택되던 때의 저장값 */if(!('trap'in d))d={...d,num:20,ids:[],past:[]}; /* 비율 조정이 없던 때의 저장값 */for(const k in S)if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k];S.sel=S.sel.filter(u=>byU[u]);S.ids=S.ids.filter(i=>BY[i]);S.past=S.past.map(p=>p.filter(i=>BY[i]));for(const k of['course','map'])if(!UNITS.some(c=>c.id===S[k]))S[k]='m11'};
+const S={bank:2,course:'m11',sel:[],open:[],num:20,trap:40,ord:'unit',title:'개념 확인 OX 퀴즈',tab:'q',ids:[],past:[],map:'m11',typed:'',draft:null,flt:'all',find:'',bfind:'',sub:'q'};
+const load=d=>{if(!d)return;if(!('open'in d))d={...d,sel:[],ids:[],past:[]}; /* 모든 단원이 미리 선택되던 때의 저장값 */if(d.bank!==2)d={...d,bank:2,sel:[],open:[],ids:[],past:[]}; /* 중등 단원표를 바꾸기 전의 저장값. 같은 번호가 다른 문항을 가리킨다 */if(!('trap'in d))d={...d,num:20,ids:[],past:[]}; /* 비율 조정이 없던 때의 저장값 */for(const k in S)if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k];S.sel=S.sel.filter(u=>byU[u]);S.ids=S.ids.filter(i=>BY[i]);S.past=S.past.map(p=>p.filter(i=>BY[i]));for(const k of['course','map'])if(!UNITS.some(c=>c.id===S[k]))S[k]='m11'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const pool=(u,lv)=>(byU[u]||[]).filter(q=>q.lv===lv);
