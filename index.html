@@ -90,7 +90,7 @@ dialog h2{font-size:22px;margin:0 0 4px}dialog h3{font-size:15px;margin:16px 0 6
 </main></div>
 <p id="note" role="status" hidden></p>
 <script src="jspdf.umd.min.js" defer></script>
-<script src="units.js?v=c31b8f6f"></script><script src="bank.js?v=148e2755"></script>
+<script src="units.js?v=c31b8f6f"></script><script src="bank.js?v=47e6bf21"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -171,10 +171,10 @@ function box(n,z,b){
   const ds=[...n.s].map(t=>text(t,z,b)),r=row(ds);
   return{...r,a:z*.98,p:(g,x,y)=>{ds.forEach((c,i)=>{c.p(g,x,y);if(!i||i===ds.length-1){g.beginPath();g.arc(x+c.w/2,y-z*.9,z*.075,0,7);g.fill()}x+=c.w})}}}
 function words(s,z,raw){ // 볼드와 수식을 상자로 바꾸고 띄어쓰기 단위로 묶는다
-  const out=[];let w=[];const end=()=>{if(w.length)out.push(row(w));w=[]};
+  const out=[];let w=[],last='';const end=()=>{if(w.length)out.push(row(w));w=[]}; /* last: 바로 앞 글자. 수나 식 뒤에 띄어 쓴 m, g는 변수가 아니라 단위라 곧게 쓴다 */
   s.split('**').forEach((t,i)=>{const b=i%2===1;for(const n of raw?[{k:'t',s:t}]:parse(t)){
-    if(n.k!=='t'){w.push(box(n,z,b));continue}
-    n.s.split(' ').forEach((p,j)=>{if(j)end();if(p)w.push(raw?text(p,z,b):box({k:'t',s:p},z,b))})}});
+    if(n.k!=='t'){w.push(box(n,z,b));last=')';continue}
+    n.s.split(' ').forEach((p,j)=>{if(j)end();if(!p)return;if(!raw&&!w.length&&/[\da-z)]/.test(last)&&/^[mg](?![A-Za-z^:])/.test(p)){w.push(text(p[0],z,b));last=p[0];p=p.slice(1);if(!p)return}w.push(raw?text(p,z,b):box({k:'t',s:p},z,b));last=p.at(-1)})}});
   end();return out}
 function wrap(s,z,max,raw){ // 줄마다 up, dn은 분수처럼 키가 큰 수식 때문에 더 필요한 위아래 공간
   mc.font=font(z);const sp=mc.measureText(' ').width,lines=[];let l=null,x=0;
