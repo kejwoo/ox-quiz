@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>개념 OX 문제 은행</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&family=IBM+Plex+Serif:ital,wght@1,400;1,700&family=Noto+Sans+Math&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6c6d2,#3b1622);--panel:light-dark(#fff,#1d1216);--ink:light-dark(#2a1019,#fbe9ee);--sub:light-dark(#74525d,#c9a3af);--line:light-dark(#ecd3da,#4b2c36);--red:light-dark(#c4164a,#ff7d9f);--on:light-dark(#fff,#2a0a14);--soft:light-dark(#fdeef2,#331c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Noto Sans Math","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+header{background:light-dark(#c4164a,#7a1a3b);color:#fff;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:8px 36px;align-items:flex-end}header h1{margin:0 0 14px}
+#top{display:flex;gap:4px}#top button{border:0;border-radius:10px 10px 0 0;background:transparent;color:inherit;font-weight:700;font-size:18px;min-height:52px;padding:8px 20px}#top button[aria-selected=true]{background:var(--panel);color:var(--ink)}#top button:focus-visible{outline-color:currentColor;outline-offset:-5px}
+#app{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);min-height:calc(100vh - 66px)}#app.one{grid-template-columns:minmax(0,1fr)}
+#note{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--panel);padding:12px 18px;border-radius:10px;z-index:5}
+aside{background:var(--panel);padding:24px 20px 40px}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.02em}h2{font-size:17px;margin:26px 0 8px}
+p{margin:0}.sub{color:var(--sub);font-size:14px}
+main{padding:20px clamp(16px,3vw,40px) 60px}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 14px;cursor:pointer}
+button.go{background:var(--red);border-color:var(--red);color:var(--on);font-weight:700}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=text],input[type=search],input[type=number],select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>button{flex:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.seg button{padding:6px 4px}
+#trap{width:100%;height:44px;margin:0;accent-color:var(--red);cursor:pointer}.mix{display:flex;justify-content:space-between;font-weight:700}
+.row #num{width:76px;font-weight:700;font-size:20px}
+#tree{border-top:1px solid var(--line);margin-top:10px}
+#tree div{display:flex;align-items:center}
+#tree label{display:flex;flex:1;min-width:0;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#tree .off label{color:var(--sub);cursor:default}
+#tree input{width:20px;height:20px;accent-color:var(--red);flex:none}
+#tree span{flex:1}#tree small{font-size:13px;color:var(--sub);flex:none}
+#tree .fold{flex:none;width:32px;min-height:44px;padding:0;border:0;background:none;color:var(--sub);cursor:pointer;display:grid;place-items:center}#tree .fold svg{width:13px;height:13px;fill:currentColor}#tree .fold[aria-expanded=true] svg{transform:rotate(90deg)}
+#tree .b{font-weight:700;border-top:1px solid var(--line)}#tree .b:first-child{border:0}#tree .m{padding-left:16px}#tree .s{padding-left:64px;font-size:15px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:8px}
+#msg{min-height:24px;font-size:14px;margin:0 0 10px}
+.sheet{max-width:794px;margin:0 auto 22px}.sheet canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 6px 0 rgba(90,10,40,.16)}
+.sheet .row{justify-content:space-between;padding-top:8px;font-size:14px}
+#list,#map,#mine{background:var(--panel);border-radius:10px;padding:6px 20px 16px;max-width:900px;margin:auto}
+.top{display:grid;gap:10px;padding-top:12px}#res article{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px}
+#res article.wide{grid-template-columns:minmax(0,1fr) auto}#res article>b{font-size:18px}#res .fix{margin:4px 0;padding:6px 10px;background:var(--soft);border-radius:6px}
+#res .ans{color:var(--red);font-weight:700}sup{line-height:0;font-size:.7em}
+i.v{font-family:"IBM Plex Serif","Times New Roman",serif}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.25;margin:0 .15em}.fr>span:first-child{border-bottom:1.3px solid;padding:0 .2em}.fr>span:last-child{padding:0 .2em}
+.rt{display:inline-block;position:relative;line-height:1.15;border-top:1.3px solid;margin:2px .08em 0 .62em;padding:0 .1em}.rt>svg{position:absolute;left:-.62em;top:-1.3px;width:.62em;height:calc(100% + 1.3px);overflow:visible}
+.ov{display:inline-block;position:relative;line-height:1.1;padding-top:.22em}.ov>svg{position:absolute;left:0;top:0;width:100%;height:.3em;overflow:visible}svg.g{fill:none;stroke:currentColor;stroke-width:1.3}svg.g *{vector-effect:non-scaling-stroke}
+.dt{position:relative}.dt::before{content:"";position:absolute;left:calc(50% - .08em);top:-.06em;width:.16em;height:.16em;border-radius:50%;background:currentColor}
+.how{margin:0 0 12px;font-size:15px}.how summary{cursor:pointer;min-height:28px}.how table{border-collapse:collapse}.how td{padding:5px 16px 5px 0}
+#map h3{font-size:24px;margin:12px 0 4px}#map h4{margin:18px 0 4px;font-size:18px}#map dl{margin:0;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 16px}#map dt{font-weight:700;font-size:15px}#map dd{margin:0;font-size:15px}
+.scroll{overflow-x:auto;display:flex;gap:6px;padding:12px 4px}.scroll button{flex:none}
+textarea{font:inherit;color:inherit;display:block;width:100%;min-height:76px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:10px 12px;resize:vertical}
+#mine h2{margin-top:16px}#show{margin:4px 0;padding:6px 10px;background:var(--soft);border-radius:6px}
+dialog{border:0;border-radius:12px;background:var(--panel);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow:auto}dialog::backdrop{background:rgba(40,8,20,.6)}
+#isum details{border-top:1px solid var(--line);padding:10px 0}#isum summary{cursor:pointer;font-weight:700;min-height:28px}#isum li{margin:4px 0;font-size:15px}#isum ul{margin:6px 0 0;padding-left:20px}label.btn{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}label.btn:focus-within{outline:3px solid var(--red);outline-offset:2px}label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+dialog h2{font-size:22px;margin:0 0 4px}dialog h3{font-size:15px;margin:16px 0 6px}dialog .warn{margin-top:10px;padding:10px 12px;border:2px solid var(--red);border-radius:8px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}.two .seg button{border-radius:8px}
+[hidden]{display:none!important}
+@media(max-width:820px){#app{grid-template-columns:minmax(0,1fr)}aside{padding-bottom:24px}}
+@media(max-width:520px){header{padding-inline:12px}header h1{margin-bottom:4px;font-size:24px}#top{width:100%}#top button{flex:1;padding:6px 4px;font-size:16px}#map dl{grid-template-columns:minmax(0,1fr)}#map dd{margin-bottom:8px}#list{padding-inline:14px}#res article{grid-template-columns:28px minmax(0,1fr)}#res article.wide{grid-template-columns:minmax(0,1fr)}#res article .row{grid-column:2}#res article.wide .row{grid-column:1}}
+</style></head><body>
+<header><h1>개념 OX 문제 은행</h1><nav role="tablist" id="top" aria-label="큰 메뉴"><button role="tab" data-v="make">문제지 만들기</button><button role="tab" data-v="map">단원표</button></nav></header>
+<div id="app">
+<aside id="set">
+<p class="sub">단원을 고르면 저장된 문항에서 무작위로 뽑아 문제지와 해설지를 만듭니다.</p>
+<h2><label for="course">과정과 단원</label></h2>
+<select id="course"></select>
+<p class="sub" style="margin-top:8px">오른쪽 숫자는 뽑힌 문항 수 / 저장된 문항 수입니다.</p>
+<div id="tree"></div>
+<h2><label for="num">전체 문항 수</label></h2>
+<div class="row"><input id="num" type="number" min="1" inputmode="numeric"><button data-n="10">10</button><button data-n="20">20</button><button data-n="30">30</button><button data-n="40">40</button></div>
+<p class="sub" id="avail" style="margin-top:6px"></p>
+<h2><label for="trap">기본과 함정의 비율</label></h2>
+<input id="trap" type="range" min="0" max="100" step="10">
+<div class="mix"><span id="mixb"></span><span id="mixt"></span></div>
+<h2>문항 순서</h2>
+<div class="seg" id="ord"><button data-v="unit">단원순</button><button data-v="mix">섞기</button></div>
+<h2><label for="title">문제지 제목</label></h2>
+<input id="title" type="text" maxlength="40">
+<div class="row" style="margin-top:20px"><button class="go" id="draw" style="flex:1">새로 뽑기</button><button id="undo">되돌리기</button></div>
+</aside>
+<main>
+<div class="bar" id="bar"><div class="row" role="tablist" id="tabs"><button role="tab" data-v="q">문제지</button><button role="tab" data-v="a">해설지</button><button role="tab" data-v="list">문항 목록</button></div>
+<div class="row" id="dl"><button class="go" id="pdf">PDF 내려받기</button><button class="go" id="png">이미지로 내려받기</button></div></div>
+<p id="inapp" class="sub" hidden>메신저 안에서 여셨다면 내려받기가 되지 않을 수 있습니다. 메뉴에서 '다른 브라우저로 열기'를 눌러 주세요.</p>
+<p id="msg" role="status"></p>
+<div id="view"></div>
+</main></div>
+<p id="note" role="status" hidden></p>
+<script src="jspdf.umd.min.js" defer></script>
+<script src="units.js?v=4037c10a"></script><script src="bank.js?v=408f84d7"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* 수식 표기: ^{지수} {분자/분모} √(식) 0.1[23](순환마디) 선분[AB] 직선[AB] 반직선[AB] 호[AB]. 화면(html)과 종이(box)가 같은 parse 결과를 쓴다 */
+function shutAt(s,i){const o=s[i],c={'{':'}','(':')','[':']'}[o];let n=0;for(let j=i;j<s.length;j++){if(s[j]===o)n++;else if(s[j]===c&&!--n)return j}return-1}
+function parse(s){
+  const out=[];let i=0,buf='';const add=(k,o,j)=>{if(buf)out.push({k:'t',s:buf});buf='';out.push({k,...o});i=j};
+  while(i<s.length){
+    const c=s[i],rest=s.slice(i);let e,m;
+    if(c==='^'&&s[i+1]==='{'&&(e=shutAt(s,i+1))>0){add('sup',{c:parse(s.slice(i+2,e))},e+1);continue}
+    if(c==='{'&&(e=shutAt(s,i))>0){
+      const t=s.slice(i+1,e);let n=0,p=-1;for(let j=0;j<t.length&&p<0;j++){if('{(['.includes(t[j]))n++;else if('})]'.includes(t[j]))n--;else if(t[j]==='/'&&!n)p=j}
+      if(p>0&&p<t.length-1){add('fr',{n:parse(t.slice(0,p)),d:parse(t.slice(p+1))},e+1);continue}}
+    if(c==='√'){
+      if(s[i+1]==='('&&(e=shutAt(s,i+1))>i+2){add('rt',{c:parse(s.slice(i+2,e))},e+1);continue}
+      if(m=/^√(\d+(?:\.\d+)?|[a-z])/.exec(rest)){add('rt',{c:parse(m[1])},i+m[0].length);continue}}
+    if(m=/^(반직선|직선|선분|호)\[([^[\]]+)\]/.exec(rest)){add('ov',{o:m[1],c:parse(m[2])},i+m[0].length);continue}
+    if(!/\d$/.test(buf)&&(m=/^(\d+\.\d*)\[(\d+)\]/.exec(rest))){buf+=m[1];add('rep',{s:m[2]},i+m[0].length);continue}
+    buf+=c;i++}
+  if(buf)out.push({k:'t',s:buf});return out}
+/* 글자를 곧은 글자와 기울인 변수로 나눈다. sin, cm 같은 말은 곧게 쓴다 */
+const runs=s=>{const o=[];let p=0;s=s.replace(/(?<![가-힣])-|-(?![가-힣])/g,'−');for(const m of s.matchAll(/[A-Za-z]+/g)){if(/[A-Z]/.test(m[0])||/^(sin|cos|tan|log|mm|cm|km|kg|mg)$/.test(m[0])||/^[mg]$/.test(m[0])&&/(^|[\da-z)]) $/.test(s.slice(0,m.index)))continue;if(m.index>p)o.push([s.slice(p,m.index),false]);o.push([m[0],true]);p=m.index+m[0].length}if(p<s.length)o.push([s.slice(p),false]);return o};
+const OV={선분:'<path d="M0 1H10"/>',직선:'<path d="M0 1H10"/>',반직선:'<path d="M0 1H10"/>',호:'<path d="M0 3Q5 -1.6 10 3"/>'},HEAD='<path d="M-3 -2.5L0 0L-3 2.5"/>';
+const over=(o,h)=>{const a=(x,f)=>`<svg class="g" viewBox="0 0 1 1" style="left:${x};top:.1em;width:1px;height:1px">${f?'<g transform="scale(-1 1)">'+HEAD+'</g>':HEAD}</svg>`;
+  return`<span class="ov"><svg class="g" viewBox="0 0 10 3" preserveAspectRatio="none">${OV[o]}</svg>${o==='직선'?a('0',1):''}${o==='직선'||o==='반직선'?a('100%'):''}${h}</span>`};
+const tags=ns=>ns.map(n=>n.k==='t'?runs(n.s).map(([t,v])=>v?`<i class="v">${t}</i>`:esc(t)).join(''):n.k==='sup'?`<sup>${tags(n.c)}</sup>`:n.k==='fr'?`<span class="fr"><span>${tags(n.n)}</span><span>${tags(n.d)}</span></span>`:n.k==='rt'?`<span class="rt"><svg class="g" viewBox="0 0 6 10" preserveAspectRatio="none"><path d="M0 6L1.4 5.2L3.2 9.4L6 0"/></svg>${tags(n.c)}</span>`:n.k==='ov'?over(n.o,tags(n.c)):[...n.s].map((d,i,a)=>i&&i<a.length-1?d:`<span class="dt">${d}</span>`).join('')).join('');
+const html=s=>String(s).split('**').map((t,i,a)=>i%2&&i<a.length-1?`<b>${tags(parse(t))}</b>`:tags(parse(t))).join('');
+const LEAF={},ORDER=[];for(const c of UNITS)for(const b of c.big)for(const m of b.mid)for(const s of m.small){LEAF[s.id]={c,b,m,s};ORDER.push(s.id)}
+const KEY='ox-quiz-1',MKEY='ox-quiz-mine',TAGS=['조건 누락','역·일반화 오류','용어 혼동','계산 착각'];
+let MINE=[],BY={},byU={};
+const BASE=Object.fromEntries(BANK.map(q=>[q.id,q]));
+function index(){BY={};byU={};const over=new Map(MINE.map(q=>[q.id,q]));for(const q of[...BANK.map(q=>over.get(q.id)||q),...MINE.filter(q=>q.own)]){if(q.gone||!LEAF[q.u])continue;BY[q.id]=q;(byU[q.u]??=[]).push(q)}}
+index();
+const S={course:'m11',sel:[],open:[],num:20,trap:40,ord:'unit',title:'개념 확인 OX 퀴즈',tab:'q',ids:[],past:[],map:'m11',typed:'',draft:null,flt:'all',find:'',bfind:'',sub:'q'};
+const load=d=>{if(!d)return;if(!('open'in d))d={...d,sel:[],ids:[],past:[]}; /* 모든 단원이 미리 선택되던 때의 저장값 */if(!('trap'in d))d={...d,num:20,ids:[],past:[]}; /* 비율 조정이 없던 때의 저장값 */for(const k in S)if(k in d&&typeof d[k]===typeof S[k])S[k]=d[k];S.sel=S.sel.filter(u=>byU[u]);S.ids=S.ids.filter(i=>BY[i]);S.past=S.past.map(p=>p.filter(i=>BY[i]));for(const k of['course','map'])if(!UNITS.some(c=>c.id===S[k]))S[k]='m11'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=(u,lv)=>(byU[u]||[]).filter(q=>q.lv===lv);
+const have=lv=>S.sel.reduce((n,u)=>n+pool(u,lv).length,0);
+/* 실제로 뽑을 [기본, 함정] 수. 한쪽이 모자라면 다른 쪽으로 채우고, 0%와 100%에서는 채우지 않는다 */
+function plan(){
+  const b=S.trap<100?have(1):0,t=S.trap>0?have(2):0,n=Math.min(S.num,b+t);
+  const x=Math.max(n-b,Math.min(t,Math.round(n*S.trap/100)));return[n-x,x]}
+const total=()=>{const[b,t]=plan();return b+t};
+const keep=()=>{S.past.push(S.ids);S.past=S.past.slice(-20)};
+const sort=a=>S.ord==='mix'?shuf(a):[...a].sort((x,y)=>ORDER.indexOf(BY[x].u)-ORDER.indexOf(BY[y].u));
+
+/* 저장된 문항에서 무작위로 뽑는다. 소단원별 수와 O, X의 수가 한쪽으로 몰리지 않게 적은 쪽부터 채운다 */
+function pick(){
+  const out=[],n={},ox={O:0,X:0};
+  plan().forEach((want,k)=>{
+    const left=Object.fromEntries(S.sel.map(u=>[u,shuf(pool(u,k+1))]));
+    while(want-->0){
+      const us=shuf(S.sel.filter(u=>left[u].length)).sort((a,b)=>(n[a]||0)-(n[b]||0)),u=us[0];
+      const a=ox.O===ox.X?null:ox.O<ox.X?'O':'X',i=Math.max(0,left[u].findIndex(q=>q.a===a)),q=left[u].splice(i,1)[0];
+      n[u]=(n[u]||0)+1;ox[q.a]++;out.push(q.id)}});
+  keep();S.ids=sort(shuf(out))}
+
+/* ---- 종이 그리기: 미리보기, PDF, 이미지가 모두 같은 그림을 쓴다 ---- */
+const W=794,H=1123,M=58,FF='"IBM Plex Sans KR","Noto Sans Math","Apple SD Gothic Neo","Malgun Gothic",sans-serif',RED='#c4164a';
+const mc=document.createElement('canvas').getContext('2d'),font=(z,b,v)=>(v?'italic ':'')+(b?'700 ':'400 ')+z+'px '+(v?'"IBM Plex Serif","Times New Roman",serif':FF);
+/* 수식 조각을 {w 너비, a 기준선 위, d 기준선 아래, p 그리기} 상자로 만든다 */
+const text=(t,z,b,v)=>{const f=font(z,b,v);mc.font=f;return{w:mc.measureText(t).width+(v?z*.03:0),a:z*.8,d:z*.22,p:(g,x,y)=>{g.font=f;g.fillText(t,x,y)}}};
+const row=l=>({w:l.reduce((n,c)=>n+c.w,0),a:Math.max(0,...l.map(c=>c.a)),d:Math.max(0,...l.map(c=>c.d)),p:(g,x,y)=>{for(const c of l){c.p(g,x,y);x+=c.w}}});
+const pen=(g,z,b,f)=>{g.lineWidth=z*(b?.095:.065);g.lineCap=g.lineJoin='round';g.beginPath();f();g.stroke()};
+function box(n,z,b){
+  const sub=(c,k=1)=>row(c.map(m=>box(m,z*k,b)));
+  if(n.k==='t')return row(runs(n.s).map(([t,v])=>text(t,z,b,v)));
+  if(n.k==='sup'){const c=sub(n.c,.66),u=z*.38;return{w:c.w,a:c.a+u,d:Math.max(0,c.d-u),p:(g,x,y)=>c.p(g,x,y-u)}}
+  if(n.k==='fr'){const t=sub(n.n,.8),u=sub(n.d,.8),W=Math.max(t.w,u.w)+z*.24,q=z*.1,m=z*.3,s=z*.08;
+    return{w:W+2*q,a:m+s+t.d+t.a,d:u.a+u.d+s-m,p:(g,x,y)=>{t.p(g,x+q+(W-t.w)/2,y-m-s-t.d);u.p(g,x+q+(W-u.w)/2,y-m+s+u.a);pen(g,z,b,()=>{g.moveTo(x+q,y-m);g.lineTo(x+q+W,y-m)})}}}
+  if(n.k==='rt'){const c=sub(n.c),l=z*.6,top=c.a+z*.1;
+    return{w:l+c.w+z*.14,a:top+z*.05,d:c.d,p:(g,x,y)=>{c.p(g,x+l,y);const h=top+c.d*.7,o=y-top;pen(g,z,b,()=>{g.moveTo(x+z*.05,o+h*.62);g.lineTo(x+z*.17,o+h*.54);g.lineTo(x+z*.33,o+h*.97);g.lineTo(x+l-z*.04,o);g.lineTo(x+l+c.w+z*.08,o)})}}}
+  if(n.k==='ov'){const c=sub(n.c),o=c.a+z*.1,k=z*.15;
+    return{w:c.w+z*.06,a:o+k,d:c.d,p:(g,x,y)=>{c.p(g,x+z*.03,y);const e=x+c.w+z*.06,h=y-o;pen(g,z,b,()=>{
+      if(n.o==='호'){g.moveTo(x,h+z*.06);g.quadraticCurveTo((x+e)/2,h-z*.32,e,h+z*.06);return}
+      g.moveTo(x,h);g.lineTo(e,h);if(n.o!=='선분'){g.moveTo(e-k,h-k*.8);g.lineTo(e,h);g.lineTo(e-k,h+k*.8)}if(n.o==='직선'){g.moveTo(x+k,h-k*.8);g.lineTo(x,h);g.lineTo(x+k,h+k*.8)}})}}}
+  const ds=[...n.s].map(t=>text(t,z,b)),r=row(ds);
+  return{...r,a:z*.98,p:(g,x,y)=>{ds.forEach((c,i)=>{c.p(g,x,y);if(!i||i===ds.length-1){g.beginPath();g.arc(x+c.w/2,y-z*.9,z*.075,0,7);g.fill()}x+=c.w})}}}
+function words(s,z,raw){ // 볼드와 수식을 상자로 바꾸고 띄어쓰기 단위로 묶는다
+  const out=[];let w=[];const end=()=>{if(w.length)out.push(row(w));w=[]};
+  s.split('**').forEach((t,i)=>{const b=i%2===1;for(const n of raw?[{k:'t',s:t}]:parse(t)){
+    if(n.k!=='t'){w.push(box(n,z,b));continue}
+    n.s.split(' ').forEach((p,j)=>{if(j)end();if(p)w.push(raw?text(p,z,b):box({k:'t',s:p},z,b))})}});
+  end();return out}
+function wrap(s,z,max,raw){ // 줄마다 up, dn은 분수처럼 키가 큰 수식 때문에 더 필요한 위아래 공간
+  mc.font=font(z);const sp=mc.measureText(' ').width,lines=[];let l=null,x=0;
+  for(const c of words(s,z,raw)){
+    if(!l||x+sp+c.w>max){l={c:[],up:0,dn:0};lines.push(l);x=0}else x+=sp;
+    l.c.push([c,x]);x+=c.w;l.up=Math.max(l.up,c.a-z*1.08);l.dn=Math.max(l.dn,c.d-z*.36)}
+  return lines.length?lines:[{c:[],up:0,dn:0}]}
+const tall=(ls,lh)=>ls.reduce((n,l)=>n+lh+l.up+l.dn,0);
+function scope(){ // 문제지 머리의 범위 표시
+  const g=new Map;for(const i of S.ids){const l=LEAF[BY[i].u],k=l.c.name+' '+l.b.name;if(!g.has(k))g.set(k,new Set);g.get(k).add(l.m.name)}
+  return[...g].map(([k,v])=>k+' ('+[...v].join(', ')+')').join(' / ')}
+/* 줄 간격을 조금 줄여 쪽수가 줄어들면 줄인다 */
+function layout(ans){const t=(ans?[15,12,9]:[19,15,11]).map(p=>build(ans,p)),n=Math.min(...t.map(p=>p.length));return t.find(p=>p.length===n)}
+function build(ans,pad){
+  const pages=[];let ops,y;
+  const T=(t,x,y,z,b,c='#111',al='left')=>ops.push(g=>{g.font=font(z,b);g.fillStyle=c;g.textAlign=al;g.fillText(t,x,y)});
+  const L=(x1,y1,x2,y2,c='#111',w=1)=>ops.push(g=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()});
+  const R=(ls,x,y,z,lh)=>ops.push(g=>{g.fillStyle=g.strokeStyle='#111';g.textAlign='left';let v=y;for(const l of ls){v+=l.up;for(const[c,k]of l.c)c.p(g,x+k,v);v+=lh+l.dn}});
+  const page=()=>{ops=[];pages.push(ops);y=M};
+  const O=(a,x,y,r,c,w)=>ops.push(g=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();if(a==='O')g.arc(x,y,r,0,7);else{const d=r*.82;g.moveTo(x-d,y-d);g.lineTo(x+d,y+d);g.moveTo(x+d,y-d);g.lineTo(x-d,y+d)}g.stroke()});
+  page();
+  ops.push(g=>{g.fillStyle=RED;g.fillRect(0,0,W,14)});
+  y+=22;const tt=wrap('**'+((S.title.replace(/\*/g,'').trim())||'OX 퀴즈')+'**',27,ans?540:W-2*M,true);R(tt,M,y,27,34);
+  if(ans)T('해설지',W-M,y,22,true,RED,'right');
+  y+=(tt.length-1)*34+26;
+  const sc=wrap('범위: '+scope(),13.5,W-2*M,true);R(sc,M,y,13.5,19);y+=(sc.length-1)*19+30;
+  if(!ans){
+    T('이름',M,y,14.5);L(M+36,y+4,M+190,y+4);T('날짜',M+215,y,14.5);L(M+251,y+4,M+400,y+4);
+    T('점수',W-M-134,y,14.5);L(W-M-98,y+4,W-M-36,y+4);T('/ '+S.ids.length,W-M,y,14.5,false,'#111','right');y+=28;
+    T('문장이 옳으면 O, 옳지 않으면 X에 표시하세요.',M,y,14.5);y+=14}
+  else{const cw=(W-2*M)/10;
+    S.ids.forEach((i,k)=>{const cx=M+(k%10)*cw,cy=y+(k/10|0)*27;T(k+1+'.',cx+28,cy,14,false,'#555','right');O(BY[i].a,cx+45,cy-5,7,'#111',2)});
+    y+=((S.ids.length-1)/10|0)*27+16}
+  L(M,y,W-M,y,'#111',1.5);y+=6;
+  const z=17,lh=27,tx=M+42,tw=W-M-tx-(ans?52:104);
+  S.ids.forEach((id,k)=>{
+    const q=BY[id],a=wrap(q.q,z,tw),f=ans&&q.a==='X'?wrap(q.fix,z,tw-26):[];
+    const h=tall(a,lh)+(f.length?tall(f,lh)+6:0)+pad;
+    if(y+h>H-M)page();
+    const by=y+18.5+pad/2;const oy=by+a[0].up;T(k+1+'.',M+32,oy,z,true,'#111','right');R(a,tx,by,z,lh);
+    if(ans)O(q.a,W-M-16,oy-6,10,RED,2.8);
+    else for(const[c,x]of[['O',W-M-62],['X',W-M-18]]){ops.push(g=>{g.strokeStyle='#999';g.lineWidth=1;g.beginPath();g.roundRect(x-18,oy-23,36,34,6);g.stroke()});O(c,x,oy-6,8,'#777',1.8)}
+    if(f.length){const fy=by+tall(a,lh)+4,ay=fy+f[0].up;
+      ops.push(g=>{g.strokeStyle=RED;g.lineWidth=1.8;g.beginPath();g.moveTo(tx+4,ay-16);g.lineTo(tx+4,ay-5);g.lineTo(tx+17,ay-5);g.moveTo(tx+13,ay-9);g.lineTo(tx+17,ay-5);g.lineTo(tx+13,ay-1);g.stroke()});
+      R(f,tx+26,fy,z,lh)}
+    y+=h;L(M,y,W-M,y,'#ddd')});
+  pages.forEach((p,i)=>{ops=p;T(i+1+' / '+pages.length,W/2,H-26,12.5,false,'#555','center')});
+  return pages}
+function paint(ops,k){const c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.lineCap='round';for(const f of ops)f(g);return c}
+
+/* ---- 화면 ---- */
+const say=t=>$('msg').textContent=t;
+const cnt=us=>us.reduce((n,u)=>n+(byU[u]||[]).length,0);
+const got=us=>S.ids.filter(i=>us.includes(BY[i].u)).length;
+function tree(){ // 접힌 단원의 아래 단원은 그리지 않는다. S.open에는 펼친 단원의 자리 번호가 들어 있다
+  const c=UNITS.find(c=>c.id===S.course);let h='';
+  const node=(k,name,us,i)=>{const n=cnt(us),on=us.filter(u=>byU[u]),s=on.filter(u=>S.sel.includes(u)).length,o=S.open.includes(i),t=html(name);
+    h+=`<div class="${k}${n?'':' off'}">${k==='s'?'':`<button type="button" class="fold" id="o-${i}" data-o="${i}" aria-expanded="${o}" aria-label="${esc(plain(name))} ${o?'접기':'펴기'}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1.5L7.5 5L3 8.5Z"/></svg></button>`}<label><input type="checkbox" id="t-${i}" data-u="${on}" ${n?'':'disabled'} ${n&&s===on.length?'checked':''} ${s&&s<on.length?'data-half':''}><span>${t}</span><small>${n?got(us)+' / '+n:'준비 중'}</small></label></div>`;return o};
+  c.big.forEach((b,i)=>{if(node('b',b.name,b.mid.flatMap(m=>m.small.map(s=>s.id)),''+i))
+    b.mid.forEach((m,j)=>{if(node('m',m.name,m.small.map(s=>s.id),i+'-'+j))m.small.forEach(s=>node('s',s.name,[s.id],s.id))})});
+  $('tree').innerHTML=h;$('tree').querySelectorAll('[data-half]').forEach(e=>e.indeterminate=true)}
+function form(){
+  for(const o of $('course').options){const c=UNITS.find(c=>c.id===o.value),n=cnt(c.big.flatMap(b=>b.mid.flatMap(m=>m.small.map(s=>s.id))));o.disabled=!n;o.textContent=c.name+(n?'':' (준비 중입니다)')} /* 문항이 하나도 없는 과정은 고를 수 없다 */
+  $('course').value=S.course;$('num').value=S.num;if(document.activeElement!==$('title'))$('title').value=S.title;
+  $('ord').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.ord));
+  const[b,t]=plan(),n=b+t,box=have(1)+have(2);$('trap').value=S.trap;$('mixb').textContent=`기본 ${b}문항`;$('mixt').textContent=`함정 ${t}문항`;
+  $('trap').setAttribute('aria-valuetext',`기본 ${b}문항, 함정 ${t}문항`);
+  const off=n&&S.trap>0&&S.trap<100&&t!==Math.round(n*S.trap/100);
+  $('avail').textContent=!n?'문항이 있는 단원을 하나 이상 골라 주세요.':`저장된 ${box}문항 중에서 ${n}문항을 무작위로 뽑습니다.`+(n<S.num?' 조건에 맞는 문항이 이만큼 있습니다.':'')+(off?' 한쪽 문항이 모자라 나머지를 다른 쪽으로 채웠습니다.':'');
+  $('draw').disabled=!n;$('undo').disabled=!S.past.length}
+const edited=q=>!q.own&&!!BASE[q.id]&&['q','a','u','lv','fix','tag','no'].some(k=>(q[k]||'')!==(BASE[q.id][k]||''));
+const info=q=>`${LEAF[q.u]?html(LEAF[q.u].s.name):'단원 없음'} ${q.no}번 · ${q.lv===1?'기본':'함정 · '+esc(q.tag)}${q.own?' · 추가한 문항':edited(q)?' · 고친 기본 문항':''}`;
+let run=0;
+async function view(){
+  const me=++run,v=$('view'),t=S.tab;
+  const make=t!=='map'&&t!=='mine';if(make)S.sub=t;
+  $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));
+  $('top').querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===(make?'make':t)));
+  $('set').hidden=$('bar').hidden=$('msg').hidden=!make;$('app').classList.toggle('one',!make);toast();
+  $('dl').hidden=t==='map'||t==='list'||t==='mine'||!S.ids.length;
+  if(t==='map'){const c=UNITS.find(c=>c.id===S.map);
+    v.innerHTML=`<div id="map"><div class="scroll">${UNITS.map(u=>`<button data-map="${u.id}" aria-pressed="${u===c}">${esc(u.name)}</button>`).join('')}</div><h3>${esc(c.name)}</h3>${cnt(c.big.flatMap(b=>b.mid.flatMap(m=>m.small.map(s=>s.id))))?'':'<p class="sub">준비 중인 과정입니다. 단원 이름과 순서가 바뀔 수 있습니다.</p>'}${c.big.map(b=>`<h4>${html(b.name)}</h4><dl>${b.mid.map(m=>`<dt>${html(m.name)}</dt><dd>${m.small.map(s=>html(s.name)).join(' · ')}</dd>`).join('')}</dl>`).join('')}</div>`;return}
+  if(t==='mine'||t==='list'){mine();return}
+  if(!S.ids.length){v.innerHTML='<div id="list"><p style="padding:20px 0">아직 뽑힌 문항이 없습니다. 단원을 고르면 바로 문제지가 만들어집니다.</p></div>';return}
+  await fonts();if(me!==run)return;
+  v.replaceChildren(...layout(t==='a').map((p,i)=>{
+    const d=document.createElement('div'),c=paint(p,2),r=document.createElement('div');d.className='sheet';r.className='row';
+    c.setAttribute('role','img');c.setAttribute('aria-label',(t==='a'?'해설지 ':'문제지 ')+(i+1)+'쪽. 같은 내용을 문항 목록에서 글로 볼 수 있습니다.');
+    r.innerHTML=`<span>${i+1}쪽</span><button data-page="${i}">이 쪽만 이미지로</button>`;d.append(c,r);return d}))}
+async function fonts(){
+  const t=S.title+scope()+'이름날짜점수범위해설지문장이옳으면않에표시하세요 0123456789'+S.ids.map(i=>BY[i].q+(BY[i].fix||'')).join('');
+  try{await Promise.race([Promise.all([400,700].flatMap(w=>[document.fonts.load(w+' 17px "IBM Plex Sans KR"',t+'−'),document.fonts.load('italic '+w+' 17px "IBM Plex Serif"','abcxyz')]).concat(document.fonts.load('17px "Noto Sans Math"',t))),new Promise(r=>setTimeout(r,4000))])}catch{}}
+const all=()=>{save();tree();form();view()};
+
+/* ---- 문항 목록 ---- */
+let note='',more=100,hide;
+const fk=()=>'find';
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ',NOR='0123456789n';
+const norm=s=>s.replace(/\s+/g,' ').trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g,m=>'^{'+[...m].map(c=>NOR[SUP.indexOf(c)]).join('')+'}').replace(/\^(\d+|[a-z])/g,'^{$1}').replace(/(\d)\u0307(?:(\d*)(\d)\u0307)?/g,(m,a,b='',c='')=>'['+a+b+c+']');
+const plain=s=>s.replace(/\^\{(\d+|[a-z])\}/g,'^$1');
+const toast=()=>{clearTimeout(hide);$('note').textContent=note;$('note').hidden=!note;if(note)hide=setTimeout(()=>{note='';$('note').hidden=true},10000)};
+const search=()=>`<input type="search" id="find" aria-label="문항 검색" placeholder="문장, 단원, 오개념 유형으로 검색" value="${esc(S[fk()])}">`;
+const flat=t=>t.toLowerCase().replace(/[\s{}*.]/g,'');
+const found=q=>{const l=LEAF[q.u],h=flat([q.q,q.fix||'',q.tag||'',q.lv===2?'함정':'기본',l?l.c.name+l.b.name+l.m.name+l.s.name:'',q.no+'번'].join('|'));return norm(S[fk()]).split(' ').map(flat).every(w=>h.includes(w))};
+function listView(){fill(`<div id="list"><div class="top">${search()}<p class="sub">이번 문제지의 ${S.ids.length}문항입니다. 바꾸거나 빼도 저장된 문항은 그대로입니다.</p></div><div id="res"></div></div>`)}
+const mine=()=>{toast();if(S.tab==='list')listView()};
+function fill(h){const had=document.activeElement?.id==='find';$('view').innerHTML=h;results();const f=had&&$('find');if(f){f.focus();f.setSelectionRange(f.value.length,f.value.length)}}
+function results(){
+  const word=S.find.trim(),hit=S.ids.map((i,k)=>[BY[i],k+1]).filter(([q])=>found(q));
+  $('res').innerHTML=(word?`<p class="sub" style="padding-top:10px">검색 결과 ${hit.length}문항</p>`:'')+(hit.length?hit.slice(0,more).map(([q,k])=>`<article><b>${k}</b><div><p>${html(q.q)} <span class="ans">${q.a}</span></p>${q.fix?`<p class="fix">${html(q.fix)}</p>`:''}<p class="sub">${esc(LEAF[q.u].c.name)} ${info(q)}</p></div><div class="row"><button data-swap="${q.id}">바꾸기</button><button data-del="${q.id}">빼기</button></div></article>`).join('')+(hit.length>more?`<button id="more" style="width:100%;margin-top:14px">${hit.length-more}문항 더 보기</button>`:''):'<p style="padding:20px 0">찾는 문항이 없습니다.</p>')}
+
+/* ---- 내려받기 ---- */
+async function put(filename,data){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);await new Promise(r=>setTimeout(r,300))}
+const base=()=>{ // 예: 261229_중3-1_20문항_문제지. 날짜는 내려받는 날의 기기 날짜
+  const d=new Date,two=n=>String(n).padStart(2,'0'),used=new Set(S.ids.map(i=>LEAF[BY[i].u].c.id));
+  return[two(d.getFullYear()%100)+two(d.getMonth()+1)+two(d.getDate()),UNITS.filter(c=>used.has(c.id)).map(c=>c.name).join('·'),S.ids.length+'문항',S.tab==='a'?'해설지':'문제지'].join('_')};
+const fail=e=>say(e?.code==='declined'?'내려받기를 취소했습니다.':e?.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'이 화면에서는 파일을 저장할 수 없습니다. 컴퓨터 브라우저에서 이 앱을 열어 다시 시도해 주세요.');
+const busy=async f=>{$('pdf').disabled=$('png').disabled=true;try{await f()}catch(e){fail(e)}$('pdf').disabled=$('png').disabled=false};
+$('pdf').onclick=()=>busy(async()=>{
+  if(!window.jspdf){say('PDF 도구를 불러오지 못했습니다. 새로고침한 뒤 다시 눌러 주세요.');return}
+  say('PDF를 만드는 중입니다.');await fonts();
+  const d=new jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+  layout(S.tab==='a').forEach((p,i)=>{if(i)d.addPage();d.addImage(paint(p,2.6).toDataURL('image/jpeg',.93),'JPEG',0,0,210,297)});
+  await put(base()+'.pdf',d.output('blob'));say('PDF를 저장했습니다.')});
+async function image(one){
+  await fonts();const ps=layout(S.tab==='a'),list=one==null?ps.map((_,i)=>i):[one];
+  for(const i of list){say(list.length>1?`이미지 ${list.length}장 중 ${i+1}번째를 저장합니다.`:'이미지를 저장합니다.');
+    const b=await new Promise(r=>paint(ps[i],2).toBlob(r,'image/png'));await put(base()+(ps.length>1?'_'+(i+1):'')+'.png',b)}
+  say(`이미지 ${list.length}장을 저장했습니다.`)}
+$('png').onclick=()=>busy(()=>image());
+
+/* ---- 조작 ---- */
+$('course').innerHTML=['중학교','고등학교'].map(s=>`<optgroup label="${s}">${UNITS.filter(c=>c.school===s).map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</optgroup>`).join('');
+$('course').onchange=e=>{S.course=e.target.value;S.sel=[];S.open=[]; /* 과정을 바꾸면 아무 단원도 고르지 않고 모두 접은 상태로 시작한다 */redraw()};
+const redraw=()=>{if(total())pick();else{keep();S.ids=[]}all()};
+$('tree').onclick=e=>{const b=e.target.closest('.fold');if(!b)return;const i=b.dataset.o;S.open=S.open.includes(i)?S.open.filter(x=>x!==i):[...S.open,i];save();tree();$('o-'+i)?.focus()};
+$('tree').onchange=e=>{const us=e.target.dataset.u.split(',').filter(Boolean),id=e.target.id;S.sel=e.target.checked?[...new Set([...S.sel,...us])]:S.sel.filter(u=>!us.includes(u));redraw();$(id)?.focus()};
+const setN=n=>{S.num=Math.max(1,Math.min(999,Math.round(n)||1));redraw()};
+$('num').onchange=e=>setN(+e.target.value);
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>setN(+b.dataset.n));
+$('trap').oninput=e=>{S.trap=+e.target.value;form()};$('trap').onchange=()=>redraw();
+$('ord').onclick=e=>{const v=e.target.dataset.v;if(v){S.ord=v;keep();S.ids=sort(S.ids);all()}};
+let tm;$('title').oninput=e=>{S.title=e.target.value;save();clearTimeout(tm);tm=setTimeout(view,250)};
+$('draw').onclick=()=>{pick();all();say('새로 뽑았습니다.')};
+$('undo').onclick=()=>{if(S.past.length){S.ids=S.past.pop();all();say('앞의 구성으로 되돌렸습니다.')}};
+$('note').onclick=()=>{note='';toast()};
+$('tabs').onclick=$('top').onclick=e=>{const v=e.target.dataset.v;if(v){S.tab=v==='make'?S.sub:v;note='';more=100;say('');save();view()}};
+$('view').oninput=e=>{if(e.target.id==='find'){S[fk()]=e.target.value;more=100;save();results()}};
+$('view').onclick=e=>{const d=e.target.dataset,id=e.target.id;
+  if(id==='more'){more+=200;results()}
+  if(d.map){S.map=d.map;save();view()}
+  if(d.page)busy(()=>image(+d.page));
+  if(d.del){keep();S.ids=S.ids.filter(i=>i!==d.del);note='문항을 뺐습니다. 왼쪽 되돌리기로 다시 넣을 수 있습니다.';all()}
+  if(d.swap){const q=BY[d.swap],free=u=>pool(u,q.lv).filter(x=>!S.ids.includes(x.id)),c=shuf(free(q.u))[0]||shuf(S.sel.flatMap(free))[0];
+    note='';if(!c){note='고른 단원에 같은 구분의 남은 문항이 없습니다.';mine()}
+    else{keep();S.ids=S.ids.map(i=>i===d.swap?c.id:i);if(c.u!==q.u&&S.ord==='unit')S.ids=sort(S.ids);note='다른 문항으로 바꿨습니다: '+c.q.replace(/\^\{(.+?)\}/g,'^$1');all()}}};
+const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}load(l);load(d);if(!S.ids.length&&total()){pick();S.past=[]}all()};
+if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent))$('inapp').hidden=false;
+start();
+}
+</script></body></html>
